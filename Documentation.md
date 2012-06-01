@@ -50,5 +50,14 @@ class LaunchPublish(Application):
         
 ```
 
-    
+We use the `register_command` method to add stuff to Shotgun's menus. You will need to supply the following parameters via the param dictionary:
+
+* `entity_types` - a list of Shotgun entity types for which this item should be visible
+* `deny_permissions` - a list of Shotgun permission roles for which this item should be *excluded*.
+* `deny_platforms` - a list of platforms (`Windows`, `Mac` or `Linux`) where this item should be *excluded*.
+* `supports_multiple_selection` - whether this item supports multiple selected items in shotgun or not. 
+
+The third parameter to the `register_command` method is a callback to the method that will do the actual work. This callback will be passed the two parameters `entity_type` and `entity_ids`.
+
+
 
