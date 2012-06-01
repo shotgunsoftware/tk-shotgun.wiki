@@ -35,13 +35,14 @@ class LaunchPublish(Application):
         """
         
         p = {
+            "title": "Hello, World!",
             "entity_types": ["Version"],
             "deny_permissions": ["Artist"],
             "deny_platforms": ["Windows", "Mac", "Linux"],
             "supports_multiple_selection": False
         }
         
-        self.engine.register_command("Hello, World!", self.do_stuff, p)
+        self.engine.register_command("hello_world_cmd", self.do_stuff, p)
         
 
     def do_stuff(self, entity_type, entity_ids):
@@ -52,12 +53,44 @@ class LaunchPublish(Application):
 
 We use the `register_command` method to add stuff to Shotgun's menus. You will need to supply the following parameters via the param dictionary:
 
-* `entity_types` - a list of Shotgun entity types for which this item should be visible
-* `deny_permissions` - a list of Shotgun permission roles for which this item should be *excluded*.
-* `deny_platforms` - a list of platforms (`Windows`, `Mac` or `Linux`) where this item should be *excluded*.
-* `supports_multiple_selection` - whether this item supports multiple selected items in shotgun or not. 
+* **title** - The string to appear in the Shotgun action menu.
+* **entity_types** - a list of Shotgun entity types for which this item should be visible.
+* **deny_permissions** - a list of Shotgun permission roles for which this item should be *excluded*.
+* **deny_platforms** - a list of platforms (`Windows`, `Mac` or `Linux`) where this item should be *excluded*.
+* **supports_multiple_selection** - whether this item supports multiple selected items in shotgun or not. 
 
-The third parameter to the `register_command` method is a callback to the method that will do the actual work. This callback will be passed the two parameters `entity_type` and `entity_ids`.
+The first parameter to the `register_command` method is a string which uniquely identifies this command. You may for example want to have multiple commands titled "Create Folders", but for different Shotgun entity types. Each of these will need their own call to register_command, like this:
+
+```python
+
+# artists cannot 
+p = {
+    "title": "Create Folders",
+    "entity_types": ["Shot"],
+    "deny_permissions": ["Artist"],
+    "supports_multiple_selection": True
+}
+self.engine.register_command("hello_world_cmd", self.do_stuff, p)
+
+p = {
+    "title": "Create Folders",
+    "entity_types": ["Shot"],
+    "deny_permissions": ["Artist"],
+    "supports_multiple_selection": True
+}
+self.engine.register_command("hello_world_cmd", self.do_stuff, p)
+
+
+
+```
+
+
+The second parameter to the `register_command` method is a callback to the method that will do the actual work. This callback will be passed the two parameters `entity_type` and `entity_ids`, so your callback will always need to have the form
+
+```python
+def callback(entity_type, entity_ids):
+   # do stuff
+```
 
 
 
