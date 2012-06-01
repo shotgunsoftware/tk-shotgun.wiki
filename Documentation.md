@@ -24,30 +24,31 @@ Developing apps that run inside of Shotgun is easy! If you are not familiar with
 A hello-world style Shotgun App would look something like this:
 
 
-    :::python
-    from tank.platform import Application
+```python
+from tank.platform import Application
+
+class LaunchPublish(Application):
     
-    class LaunchPublish(Application):
+    def init_app(self):
+        """
+        Register menu items with Shotgun
+        """
         
-        def init_app(self):
-            """
-            Register menu items with Shotgun
-            """
-            
-            p = {
-                "entity_types": ["Version"],
-                "deny_permissions": ["Artist"],
-                "deny_platforms": ["Windows", "Mac", "Linux"],
-                "supports_multiple_selection": False
-            }
-            
-            self.engine.register_command("Hello, World!", self.do_stuff, p)
-            
-    
-        def do_stuff(self, entity_type, entity_ids):
-            # this message will be displayed to the user
-            self.engine.log_info("Hello, World!")
-            
+        p = {
+            "entity_types": ["Version"],
+            "deny_permissions": ["Artist"],
+            "deny_platforms": ["Windows", "Mac", "Linux"],
+            "supports_multiple_selection": False
+        }
+        
+        self.engine.register_command("Hello, World!", self.do_stuff, p)
+        
+
+    def do_stuff(self, entity_type, entity_ids):
+        # this message will be displayed to the user
+        self.engine.log_info("Hello, World!")
+        
+```
 
     
 
