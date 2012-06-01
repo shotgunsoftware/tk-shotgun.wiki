@@ -17,4 +17,37 @@ on an object or a selection:
 
 When you click on an action, processing will immediately start. Once the app has completed, a message is typically displayed with some status information, or an error message if things didn't work.
 
-# Developing 
+# Developing Apps for Shotgun
+
+Developing apps that run inside of Shotgun is easy! If you are not familiar with how app development works in general, head over to the Platform documentation and read the introductory material over there. In this section we will just cover the Shotgun specific aspects of the app development process!
+
+A hello-world style Shotgun App would look something like this:
+
+
+    :::python
+    from tank.platform import Application
+    
+    class LaunchPublish(Application):
+        
+        def init_app(self):
+            """
+            Register menu items with Shotgun
+            """
+            
+            p = {
+                "entity_types": ["Version"],
+                "deny_permissions": ["Artist"],
+                "deny_platforms": ["Windows", "Mac", "Linux"],
+                "supports_multiple_selection": False
+            }
+            
+            self.engine.register_command("Hello, World!", self.do_stuff, p)
+            
+    
+        def do_stuff(self, entity_type, entity_ids):
+            # this message will be displayed to the user
+            self.engine.log_info("Hello, World!")
+            
+
+    
+
