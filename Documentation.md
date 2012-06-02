@@ -59,38 +59,14 @@ We use the `register_command` method to add stuff to Shotgun's menus. You will n
 * **deny_platforms** - a list of platforms (`Windows`, `Mac` or `Linux`) where this item should be *excluded*.
 * **supports_multiple_selection** - whether this item supports multiple selected items in shotgun or not. 
 
-The first parameter to the `register_command` method is a string which uniquely identifies this command. You may for example want to have multiple commands titled "Create Folders", but for different Shotgun entity types. Each of these will need their own call to register_command, like this:
+The first parameter to the `register_command` method is a string which uniquely identifies this command. You may for example want to have different commands which appear to have the same name on the menu, but do different things, and then we cannot use the menu title to identify them. The following example illustrates this:
 
 ```python
+p_shot  = { "title": "Create Folders", "entity_types": ["Shot"] }
+p_asset = { "title": "Create Folders", "entity_types": ["Asset"] }
 
-# artists cannot 
-p = {
-    "title": "Create Folders",
-    "entity_types": ["Shot"],
-    "deny_permissions": ["Artist"],
-    "supports_multiple_selection": True
-}
-self.engine.register_command("hello_world_cmd", self.do_stuff, p)
-
-p = {
-    "title": "Create Folders",
-    "entity_types": ["Shot"],
-    "deny_permissions": ["Artist"],
-    "supports_multiple_selection": True
-}
-self.engine.register_command("hello_world_cmd", self.do_stuff, p)
-
-
-
+self.engine.register_command("create_folders_shot", self.process_shot, p_shot)
+self.engine.register_command("create_folders_asset", self.process_asset, p_asset)
 ```
 
-
-The second parameter to the `register_command` method is a callback to the method that will do the actual work. This callback will be passed the two parameters `entity_type` and `entity_ids`, so your callback will always need to have the form
-
-```python
-def callback(entity_type, entity_ids):
-   # do stuff
-```
-
-
-
+The second parameter to the `register_command` method is a callback to the method that will do the actual work. This callback will be always passed the two parameters `entity_type` and `entity_ids`. If you would rather use a different set of parameters when calling your callback, either wrap it via a lambda or an explicit helper method.
