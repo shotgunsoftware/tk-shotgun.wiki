@@ -21,7 +21,16 @@ When you click on an action, processing will immediately start. Once the app has
 
 Developing apps that run inside of Shotgun is easy! If you are not familiar with how app development works in general, head over to the Platform documentation and read the introductory material over there. In this section we will just cover the Shotgun specific aspects of the app development process!
 
-A hello-world style Shotgun App would look something like this:
+As of Tank v0.13, you can use all the multi apps with the Shotgun Engine. Technically speaking there is little difference between the Shotgun engine and other engines. There are, however, some subtle differences:
+
+* You will need to manually install PySide or PyQt into your standard python environment if you want to 
+  execute QT based apps in the Shotgun Engine.
+* It is possible in the Shotgun engine to make a tank action visible to a user depending on which 
+  permissions group they belong to. This is useful if you want example want to add a command to 
+  the Shotgun Action menu and you only want admins to see it.
+
+
+A hello-world style Shotgun App, only visible to admins, would look something like this:
 
 
 ```python
@@ -32,17 +41,13 @@ class LaunchPublish(Application):
     def init_app(self):
         """
         Register menu items with Shotgun
-        """
-        
-        p = {
+        """        
+        params = {
             "title": "Hello, World!",
-            "entity_types": ["Version"],
             "deny_permissions": ["Artist"],
-            "deny_platforms": ["Windows", "Mac", "Linux"],
-            "supports_multiple_selection": False
         }
         
-        self.engine.register_command("hello_world_cmd", self.do_stuff, p)
+        self.engine.register_command("hello_world_cmd", self.do_stuff, params)
         
 
     def do_stuff(self, entity_type, entity_ids):
@@ -51,22 +56,3 @@ class LaunchPublish(Application):
         
 ```
 
-We use the `register_command` method to add stuff to Shotgun's menus. You will need to supply the following parameters via the param dictionary:
-
-* **title** - The string to appear in the Shotgun action menu.
-* **entity_types** - a list of Shotgun entity types for which this item should be visible.
-* **deny_permissions** - a list of Shotgun permission roles for which this item should be *excluded*.
-* **deny_platforms** - a list of platforms (`Windows`, `Mac` or `Linux`) where this item should be *excluded*.
-* **supports_multiple_selection** - whether this item supports multiple selected items in shotgun or not. 
-
-The first parameter to the `register_command` method is a string which uniquely identifies this command. You may for example want to have different commands which appear to have the same name on the menu, but do different things, and then we cannot use the menu title to identify them. The following example illustrates this:
-
-```python
-p_shot  = { "title": "Create Folders", "entity_types": ["Shot"] }
-p_asset = { "title": "Create Folders", "entity_types": ["Asset"] }
-
-self.engine.register_command("create_folders_shot", self.process_shot, p_shot)
-self.engine.register_command("create_folders_asset", self.process_asset, p_asset)
-```
-
-The second parameter to the `register_command` method is a callback to the method that will do the actual work. This callback will be always passed the two parameters `entity_type` and `entity_ids`. If you would rather use a different set of parameters when calling your callback, either wrap it via a lambda or an explicit helper method.
