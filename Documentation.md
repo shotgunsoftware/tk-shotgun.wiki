@@ -1,4 +1,4 @@
-The Shotgun engine manages apps that can be launched from within Shotgun. Sometimes we refer to these Tank Apps as *Tank Actions*. They typically appear as items on menus inside of shotgun.
+The Shotgun engine manages apps that can be launched from within Shotgun. Sometimes we refer to these Sgtk Apps as *Tank Actions*. They typically appear as items on menus inside of shotgun.
 
 # Using Tank Actions
 
@@ -21,7 +21,7 @@ When you click on an action, processing will immediately start. Once the app has
 
 Developing apps that run inside of Shotgun is easy! If you are not familiar with how app development works in general, head over to the Platform documentation and read the introductory material over there. In this section we will just cover the Shotgun specific aspects of the app development process!
 
-As of Tank v0.13, you can use all the multi apps with the Shotgun Engine. Technically speaking there is little difference between the Shotgun engine and other engines. There are, however, some subtle differences:
+As of Core v0.13, you can use all the multi apps with the Shotgun Engine. Technically speaking there is little difference between the Shotgun engine and other engines. There are, however, some subtle differences:
 
 * You will need to manually install PySide or PyQt into your standard python environment if you want to 
   execute QT based apps in the Shotgun Engine.
