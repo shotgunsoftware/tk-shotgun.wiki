@@ -1,8 +1,8 @@
-The Shotgun engine manages apps that can be launched from within Shotgun. Sometimes we refer to these Sgtk Apps as *Tank Actions*. They typically appear as items on menus inside of shotgun.
+The Shotgun engine manages apps that can be launched from within Shotgun. Sometimes we refer to these Sgtk Apps as *Actions*. They typically appear as items on menus inside of Shotgun.
 
-# Using Tank Actions
+# Using Shotgun Pipwline Toolkit Actions
 
-Tank Actions are visible on the shotgun Home page:
+Actions are visible on the Shotgun Home page:
 
 <center>
 ![Tank Actions](images/action1.png) 
@@ -25,7 +25,7 @@ As of Core v0.13, you can use all the multi apps with the Shotgun Engine. Techni
 
 * You will need to manually install PySide or PyQt into your standard python environment if you want to 
   execute QT based apps in the Shotgun Engine.
-* It is possible in the Shotgun engine to make a tank action visible to a user depending on which 
+* It is possible in the Shotgun engine to make an action visible to a user depending on which 
   permissions group they belong to. This is useful if you want example want to add a command to 
   the Shotgun Action menu and you only want admins to see it.
 
