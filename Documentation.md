@@ -1,6 +1,6 @@
 The Shotgun engine manages apps that can be launched from within Shotgun. Sometimes we refer to these Sgtk Apps as *Actions*. They typically appear as items on menus inside of Shotgun.
 
-# Using Shotgun Pipwline Toolkit Actions
+# Using Shotgun Pipeline Toolkit Actions
 
 Actions are visible on the Shotgun Home page:
 
