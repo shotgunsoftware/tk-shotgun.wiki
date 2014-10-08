@@ -3,6 +3,19 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.5.1
+Improved logic for indication of a UI present
+
+*Details:*
+
+This changes the meaning of the has_ui property so that it is consistent
+with other engines. Previously has_ui would return True as soon as a
+valid pyside/pyqt4 was detected. This is inconsistent with other
+engines, where has_ui indicates that an active UI is present and
+running. This pull request adjusts the shotgun engine so that has_ui
+only returns true when a QApplication is actually active in the system.
+
+
 # v0.5.0
 Updated visual style to better match Maya.
 
@@ -73,6 +86,8 @@ First Release with the new Tank API.
 
 # v0.0.1
 Initial release to the App Store.
+
+
 
 
 
