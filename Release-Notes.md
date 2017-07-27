@@ -3,6 +3,15 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.5.4
+**2017-Jul-26**
+
+Removes the clearing of Qt library paths introduced in v0.5.3.
+
+*Details:*
+
+This has been removed in favor of a safer and more-targeted implementation of the same in tk-multi-launchapp.
+
 # v0.5.3
 **2017-Jun-06**
 
