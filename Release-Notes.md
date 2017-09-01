@@ -3,6 +3,11 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.6.0
+**2017-Sep-01**
+
+Allows on-the-fly context changes.
+
 # v0.5.5
 **2017-Jul-31**
 
