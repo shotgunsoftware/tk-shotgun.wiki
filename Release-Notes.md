@@ -3,6 +3,11 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.8.2
+**2018-May-10**
+
+Updated to require core 18.24 for QT5 compatibility.
+
 # v0.8.1
 **2018-Apr-13**
 
@@ -130,6 +135,8 @@ First Release with the new Tank API.
 
 # v0.0.1
 Initial release to the App Store.
+
+
 
 
 
